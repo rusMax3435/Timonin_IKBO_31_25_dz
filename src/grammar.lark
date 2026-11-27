@@ -1,0 +1,34 @@
+start: def_stmt*
+
+def_stmt: "def" NAME ":=" value
+
+?value: number
+      | string
+      | array
+      | calc
+
+number: NUMBER
+string: STRING
+ref: NAME
+
+array: "[" [value ("," value)*] "]"
+
+calc: "|" expr "|"
+
+?expr: atom
+     | expr "+" atom -> add
+
+?atom: number
+     | string
+     | array
+     | ref
+     | call
+     | "(" expr ")"
+
+call: NAME "(" expr ")"
+
+NAME: /[_a-zA-Z][_a-zA-Z0-9]*/
+NUMBER: /\d+\.\d*/
+STRING: /'[^'\n]*'/
+
+%ignore /\s+/
